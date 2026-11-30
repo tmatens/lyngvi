@@ -143,7 +143,7 @@ RUN printf '[global]\nproxy = http://lyngvi-proxy:3128\n' > /etc/pip.conf \
 # One mount per RUN: Renovate's dockerfile manager tracks only the FIRST `from=` of
 # an instruction (verified with its local extract), so a second mount on the same
 # RUN would be an untracked pin.
-RUN --mount=from=golang:1.26-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473,type=bind,source=/usr/local/go,target=/mnt/go \
+RUN --mount=from=golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52,type=bind,source=/usr/local/go,target=/mnt/go \
     if [ "$WITH_GO" = "1" ]; then cp -a /mnt/go /usr/local/go; fi
 RUN --mount=from=golangci/golangci-lint:v2.12.2@sha256:5cceeef04e53efe1470638d4b4b4f5ceefd574955ab3941b2d9a68a8c9ad5240,type=bind,source=/usr/bin/golangci-lint,target=/mnt/golangci-lint \
     if [ "$WITH_GO" = "1" ]; then cp /mnt/golangci-lint /usr/local/bin/golangci-lint; fi
