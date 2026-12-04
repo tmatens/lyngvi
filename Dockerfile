@@ -53,7 +53,7 @@ ARG WITH_GITHUB_MCP=0
 # build-time npm runs on the unfiltered default bridge; after that layer npm is
 # pointed at the proxy sidecar, which does not exist at build time.
 # renovate: datasource=git-refs depName=https://codeberg.org/ric_harvey/forgejo-mcp
-ARG FORGEJO_MCP_COMMIT=5564cb0aab7148f6ebdf4a4877e50004b3ca2d48
+ARG FORGEJO_MCP_COMMIT=71574938b405fff4d65f3f76a7277aa124d65870
 RUN if [ "$WITH_FORGEJO_MCP" = "1" ]; then \
       git clone https://codeberg.org/ric_harvey/forgejo-mcp.git /opt/forgejo-mcp-src \
       && git -C /opt/forgejo-mcp-src checkout -q "${FORGEJO_MCP_COMMIT}" \
