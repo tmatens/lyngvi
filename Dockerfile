@@ -30,7 +30,7 @@ RUN apt-get update \
 # manager in renovate.json keys off the annotation line below and opens a
 # reviewed PR per release (automerge off — the CLI is the agent itself).
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.300
+ARG CLAUDE_CODE_VERSION=2.1.352
 RUN npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
     && npm cache clean --force
 
